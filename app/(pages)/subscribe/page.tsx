@@ -8,6 +8,9 @@ import { getSession } from '@/lib/auth'
 import { getUserPlan } from '@/lib/subscription'
 import Link from 'next/link'
 
+// Keep paid checkout unavailable until the shared iKhokha live gate is verified.
+const PAID_CHECKOUT_ENABLED = false
+
 export default function Subscribe() {
   const [currentPlan, setCurrentPlan] = useState<string>('free')
   const [isLoggedIn, setIsLoggedIn] = useState(false)
@@ -25,15 +28,12 @@ export default function Subscribe() {
     checkSubscription()
   }, [])
 
-  const handleUpgrade = (plan: string) => {
+  const handleFreePlan = () => {
     if (!isLoggedIn) {
-      // Redirect to login
-      window.location.href = '/auth/login'
+      window.location.href = '/auth/signup'
       return
     }
-
-    // TODO: Implement PayFast payment integration
-    alert(`Upgrade to ${plan} plan - Payment integration coming soon`)
+    setCurrentPlan('free')
   }
 
   return (
@@ -44,7 +44,6 @@ export default function Subscribe() {
           subtitle="Unlock premium access to THE CHANCELLOR™"
         />
 
-        {/* Current Plan Info */}
         {isLoggedIn && (
           <div className="mb-12 p-4 bg-black border border-platinum rounded-lg text-center">
             <p className="text-platinum text-sm mb-1">Current Plan</p>
@@ -52,7 +51,6 @@ export default function Subscribe() {
           </div>
         )}
 
-        {/* Pricing Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
           {Object.values(SUBSCRIPTION_PLANS).map((plan) => (
             <div
@@ -74,15 +72,11 @@ export default function Subscribe() {
                   </div>
                 )}
 
-                <h3 className="text-3xl font-serif font-bold text-gold mb-2">
-                  {plan.name}
-                </h3>
+                <h3 className="text-3xl font-serif font-bold text-gold mb-2">{plan.name}</h3>
                 <p className="text-platinum mb-6">Premium AI mentorship</p>
 
                 <div className="mb-6">
-                  <span className="text-5xl font-serif font-bold text-gold">
-                    {plan.price}
-                  </span>
+                  <span className="text-5xl font-serif font-bold text-gold">{plan.price}</span>
                   <span className="text-platinum ml-2">{plan.period}</span>
                 </div>
 
@@ -102,16 +96,20 @@ export default function Subscribe() {
                   >
                     Current Plan
                   </button>
+                ) : plan.id === 'free' ? (
+                  <button
+                    onClick={handleFreePlan}
+                    className="w-full py-3 font-semibold tracking-wider uppercase transition-all duration-300 rounded-lg border-2 border-gold text-gold hover:bg-gold hover:text-black"
+                  >
+                    Choose Free
+                  </button>
                 ) : (
                   <button
-                    onClick={() => handleUpgrade(plan.name)}
-                    className={`w-full py-3 font-semibold tracking-wider uppercase transition-all duration-300 rounded-lg ${
-                      plan.id === 'free'
-                        ? 'border-2 border-gold text-gold hover:bg-gold hover:text-black'
-                        : 'bg-gold text-black hover:bg-dark-gold'
-                    }`}
+                    disabled={!PAID_CHECKOUT_ENABLED}
+                    title="Paid checkout is unavailable until iKhokha activation is verified."
+                    className="w-full py-3 font-semibold tracking-wider uppercase rounded-lg bg-gold text-black opacity-50 cursor-not-allowed"
                   >
-                    {plan.id === 'free' ? 'Choose Free' : 'Upgrade Now'}
+                    iKhokha Checkout Opening Soon
                   </button>
                 )}
               </PremiumCard>
@@ -119,7 +117,6 @@ export default function Subscribe() {
           ))}
         </div>
 
-        {/* FAQ */}
         <div className="mb-20">
           <h2 className="text-4xl font-serif font-bold text-gold mb-12 text-center">
             Frequently Asked Questions
@@ -128,27 +125,27 @@ export default function Subscribe() {
             {[
               {
                 q: 'Can I change my plan anytime?',
-                a: 'Yes. Upgrade or downgrade your plan at any time from your dashboard. Changes take effect immediately.',
+                a: 'You can use the Free plan now. Paid plan changes will be enabled once secure iKhokha checkout and subscription confirmation are verified.',
               },
               {
-                q: 'Is there a free trial?',
-                a: 'Yes! Start with our Free plan and upgrade to Wisdom or Legacy anytime to unlock unlimited access.',
-              },
-              {
-                q: 'What if I am not satisfied?',
-                a: 'We offer a 30-day money-back guarantee on paid plans. No questions asked.',
+                q: 'Is there a free option?',
+                a: 'Yes. Start with the Free plan. Paid Wisdom and Legacy access will be available after checkout activation.',
               },
               {
                 q: 'How are payments processed?',
-                a: 'Payments are securely processed through PayFast. We support all major payment methods.',
+                a: 'The Chancellor will use iKhokha. Paid checkout is not yet enabled, and no payment should be made until the verified checkout is available here.',
               },
               {
-                q: 'Can I cancel my subscription?',
-                a: 'Yes. You can cancel anytime from your profile settings. Your access continues until the end of your billing period.',
+                q: 'What payment methods will be accepted?',
+                a: 'Payment methods will be displayed by iKhokha at checkout once the merchant connection is activated and tested.',
               },
               {
-                q: 'What payment methods do you accept?',
-                a: 'We accept credit cards, debit cards, bank transfers, and all PayFast payment methods.',
+                q: 'Will paid access be activated automatically?',
+                a: 'Paid access must only be activated after the payment provider confirms the transaction through the verified server-side callback.',
+              },
+              {
+                q: 'Can I cancel a paid subscription?',
+                a: 'Subscription cancellation and billing-period controls will be published with the paid subscription service before paid plans open.',
               },
             ].map((item, i) => (
               <PremiumCard key={i}>
@@ -159,23 +156,21 @@ export default function Subscribe() {
           </div>
         </div>
 
-        {/* Final CTA */}
         <div className="bg-black border border-gold rounded-lg p-12 text-center">
           <h2 className="text-4xl font-serif font-bold text-gold mb-4">
             Ready to Transform Your Life?
           </h2>
           <p className="text-ivory text-lg mb-8 max-w-2xl mx-auto">
-            Join thousands of premium members walking in wisdom, building with purpose, and
-            creating lasting legacies.
+            Join a community walking in wisdom, building with purpose, and creating lasting legacies.
           </p>
           {!isLoggedIn ? (
             <Link href="/auth/signup" className="btn-premium">
               Create Your Account
             </Link>
           ) : currentPlan === 'free' ? (
-            <button onClick={() => handleUpgrade('Wisdom')} className="btn-premium">
-              Upgrade Now
-            </button>
+            <p className="text-platinum" role="status">
+              Paid upgrades will open when iKhokha checkout is activated and verified.
+            </p>
           ) : (
             <Link href="/dashboard" className="btn-premium">
               Go to Dashboard
