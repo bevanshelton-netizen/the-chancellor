@@ -1,0 +1,48 @@
+/* THE CHANCELLOR — cinematic visual refinement.
+   Uses the approved portrait and existing content. No commercial, payment or adviser logic changed. */
+:root{--ch-gold:#d5b66d;--ch-gold-bright:#f4dfa3;--ch-line:rgba(213,182,109,.28);--ch-glass:rgba(17,15,11,.78)}
+body[data-quality-profile="izakhono-premium-v1"]{background:radial-gradient(ellipse at 82% 8%,rgba(201,166,83,.12),transparent 31%),radial-gradient(ellipse at 5% 38%,rgba(118,89,42,.09),transparent 29%),#090806}
+.topbar{border-bottom-color:var(--ch-line);box-shadow:0 12px 38px rgba(0,0,0,.28)}
+.brand b{letter-spacing:.01em;text-shadow:0 2px 22px rgba(240,216,140,.12)}
+.topbar nav a{transition:color .2s ease,text-shadow .2s ease}
+.topbar nav a:hover{color:var(--ch-gold-bright);text-shadow:0 0 18px rgba(240,216,140,.2)}
+.hero{position:relative;isolation:isolate;background:radial-gradient(ellipse at 78% 42%,rgba(201,166,83,.2),transparent 35%),linear-gradient(112deg,#090806 0%,#100e0a 52%,#1a150d 100%)}
+.hero:before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(9,8,6,.1),transparent 62%),radial-gradient(ellipse at 72% 88%,rgba(240,216,140,.07),transparent 34%)}
+.hero h1{text-wrap:balance;letter-spacing:-.045em}
+.hero h1 em{background:linear-gradient(100deg,#f5e6b8,#c9a653 65%,#f0d88c);background-clip:text;-webkit-background-clip:text;color:transparent}
+.launch-kicker{border-color:rgba(213,182,109,.48);background:linear-gradient(120deg,rgba(33,27,17,.92),rgba(14,12,9,.76));box-shadow:0 8px 28px rgba(0,0,0,.18)}
+.portrait-stage{isolation:isolate}
+.portrait-stage:before{width:min(46vw,520px);height:min(46vw,520px);border-color:rgba(240,216,140,.38);box-shadow:0 0 0 22px rgba(201,166,83,.035),0 0 0 48px rgba(201,166,83,.025),0 0 100px rgba(201,166,83,.13),inset 0 0 80px rgba(201,166,83,.06)}
+.portrait-stage:after{content:"";position:absolute;z-index:1;inset:8% 10% 0;background:linear-gradient(180deg,transparent 58%,rgba(9,8,6,.68));pointer-events:none}
+.chancellor-portrait{filter:drop-shadow(0 28px 52px rgba(0,0,0,.6)) drop-shadow(0 0 22px rgba(201,166,83,.1))}
+.portrait-card{left:0;bottom:54px;min-width:230px;border-color:rgba(213,182,109,.46);background:linear-gradient(135deg,rgba(24,20,13,.94),rgba(9,8,6,.88));backdrop-filter:blur(16px);box-shadow:0 18px 45px rgba(0,0,0,.4)}
+.portrait-card b{color:var(--ch-gold-bright);font-family:Georgia,serif;font-size:18px;font-weight:500}
+.portrait-card small{color:#c9c0ad}
+.trust{flex-wrap:wrap;row-gap:10px}
+.trust span{padding:7px 9px;border:1px solid rgba(213,182,109,.14);background:rgba(255,255,255,.018)}
+.launch-proof{background:rgba(213,182,109,.28)}
+.launch-proof>div{background:linear-gradient(150deg,#100e0a,#0b0a08)}
+.launch-proof strong{letter-spacing:-.02em}
+.business-reality{background:#0c0a08}
+.business-reality-photo{border:1px solid rgba(213,182,109,.28);box-shadow:0 28px 70px rgba(0,0,0,.34)}
+.business-reality-photo img{filter:saturate(.82) contrast(1.04)}
+.business-reality-caption{background:linear-gradient(180deg,transparent,rgba(0,0,0,.86))}
+.reality-grid a{border-color:rgba(213,182,109,.18);background:linear-gradient(145deg,rgba(28,23,15,.86),rgba(14,12,9,.92));transition:transform .2s ease,border-color .2s ease,background .2s ease}
+.reality-grid a:hover{transform:translateY(-3px);border-color:rgba(240,216,140,.55);background:#1a160f}
+.cards article{background:linear-gradient(155deg,#14110c,#0c0b09);border-top:1px solid rgba(213,182,109,.24)}
+.cards article>span{display:inline-grid;place-items:center;width:34px;height:34px;border:1px solid rgba(213,182,109,.4);border-radius:50%;color:var(--ch-gold-bright)}
+.cards article h3{transition:color .2s ease}
+.cards article:hover{box-shadow:inset 0 2px 0 rgba(240,216,140,.5),0 18px 38px rgba(0,0,0,.2)}
+.audit-strip{background:linear-gradient(105deg,#d5b66d,#f0d88c 55%,#c49c4e);box-shadow:inset 0 1px rgba(255,255,255,.35)}
+.audit-strip .button.dark{border:1px solid rgba(20,16,9,.25);box-shadow:0 12px 28px rgba(25,18,7,.2)}
+.button{transition:transform .2s ease,filter .2s ease,box-shadow .2s ease}
+.button:hover{transform:translateY(-2px);filter:brightness(1.07);box-shadow:0 14px 34px rgba(0,0,0,.3)}
+.chat-shell,.audit-form{box-shadow:0 28px 80px rgba(0,0,0,.34)}
+.chat-head{background:linear-gradient(110deg,#17130d,#282013)}
+#chatForm button{border-radius:2px}
+.audit-form{border:1px solid rgba(213,182,109,.28)}
+.portal-cta{background:radial-gradient(ellipse at 88% 20%,rgba(201,166,83,.16),transparent 38%),linear-gradient(120deg,#11100c,#21190e)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--ch-gold-bright)!important;outline-offset:4px!important}
+@media(max-width:900px){.hero{background:radial-gradient(ellipse at 50% 85%,rgba(201,166,83,.17),transparent 40%),linear-gradient(150deg,#090806,#15110b)}.portrait-stage:before{width:min(72vw,470px);height:min(72vw,470px)}.portrait-card{left:4%;bottom:28px}}
+@media(max-width:600px){.hero{padding-top:48px}.portrait-stage{height:460px}.portrait-stage:before{width:310px;height:310px}.portrait-card{left:0;bottom:18px;min-width:0}.business-reality-caption{padding:20px}.trust span{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
